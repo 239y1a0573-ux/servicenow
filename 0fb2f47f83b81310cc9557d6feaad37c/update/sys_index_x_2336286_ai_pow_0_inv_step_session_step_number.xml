@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_index">
+    <sys_index action="INSERT_OR_UPDATE">
+        <access_method/>
+        <col_name_string>session,step_number</col_name_string>
+        <index_col_name>d11306dbbc0f463db05151a0ebdc3e9d,f54ebaf5e1bd4bc785e8468e54e16538</index_col_name>
+        <logical_table_name>x_2336286_ai_pow_0_inv_step</logical_table_name>
+        <sys_class_name>sys_index</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:40:20</sys_created_on>
+        <sys_id>fca0a59ab84e42179b28df110f6d995c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_2336286_ai_pow_0_inv_step</sys_name>
+        <sys_package display_value="AI-Powered Intelligent Incident Investigation and Resolution Assistant" source="x_2336286_ai_pow_0">0fb2f47f83b81310cc9557d6feaad37c</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AI-Powered Intelligent Incident Investigation and Resolution Assistant">0fb2f47f83b81310cc9557d6feaad37c</sys_scope>
+        <sys_update_name>sys_index_x_2336286_ai_pow_0_inv_step_session_step_number</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:40:20</sys_updated_on>
+        <table/>
+        <unique_index>false</unique_index>
+    </sys_index>
+</record_update>

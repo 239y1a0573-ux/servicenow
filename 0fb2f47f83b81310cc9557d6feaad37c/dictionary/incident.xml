@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="email_client=true,hasWorkflow=true,live_feed=true,all_tables.query_hints=true" audit="true" db_object_id="1880cc1b1964131045651682326bda22" extends="task" label="Incident" max_length="40" name="incident" text_index="true" type="collection">
+        <element choice="1" label="Investigation Status" max_length="40" name="x_2336286_ai_pow_0_investigation_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Escalated" sequence="4" value="escalated"/>
+                <element inactive_on_update="false" label="Resolved" sequence="3" value="resolved"/>
+                <element inactive_on_update="false" label="In Progress" sequence="2" value="in_progress"/>
+                <element inactive_on_update="false" label="Not Started" sequence="1" value="not_started"/>
+            </choice>
+        </element>
+        <element label="Identified Root Cause" max_length="1000" name="x_2336286_ai_pow_0_identified_root_cause" type="string"/>
+        <element label="Investigation Summary" name="x_2336286_ai_pow_0_investigation_summary" type="html"/>
+        <element label="Latest Investigation" name="x_2336286_ai_pow_0_latest_investigation" reference="x_2336286_ai_pow_0_inv_session" reference_cascade_rule="clear" type="reference"/>
+    </element>
+</database>

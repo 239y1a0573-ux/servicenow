@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" audit="true" db_object_id="d572816eaa15400794c7f0e3bf441f3b" label="Investigation Session" name="x_2336286_ai_pow_0_inv_session" type="collection">
+        <element label="Problem Summary" name="problem_summary" type="html"/>
+        <element label="Investigation Summary" name="investigation_summary" type="html"/>
+        <element label="Completed At" name="completed_at" type="glide_date_time"/>
+        <element label="Current Step" name="current_step" reference="x_2336286_ai_pow_0_inv_step" reference_cascade_rule="clear" type="reference"/>
+        <element label="Initiated By" name="initiated_by" reference="sys_user" reference_cascade_rule="none" type="reference"/>
+        <element label="Started At" name="started_at" type="glide_date_time"/>
+        <element label="Identified Root Cause" max_length="1000" name="identified_root_cause" type="string"/>
+        <element default="javascript:global.getNextObjNumberPadded();" display="true" label="Number" max_length="40" name="number" read_only="true" read_only_option="instance_configured" type="string"/>
+        <element choice="1" label="Final Outcome" max_length="40" name="final_outcome" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Unresolved" sequence="2" value="unresolved"/>
+                <element inactive_on_update="false" label="Resolved" sequence="1" value="resolved"/>
+                <element inactive_on_update="false" label="Inconclusive" sequence="3" value="inconclusive"/>
+            </choice>
+        </element>
+        <element choice="1" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Cancelled" sequence="4" value="cancelled"/>
+                <element inactive_on_update="false" label="Draft" sequence="1" value="draft"/>
+                <element inactive_on_update="false" label="Completed" sequence="3" value="completed"/>
+                <element inactive_on_update="false" label="In Progress" sequence="2" value="in_progress"/>
+            </choice>
+        </element>
+        <element label="Incident" name="incident" reference="incident" reference_cascade_rule="none" type="reference"/>
+        <index name="index">
+            <element name="current_step"/>
+        </index>
+        <index name="index2">
+            <element name="incident"/>
+        </index>
+        <index name="index3">
+            <element name="initiated_by"/>
+        </index>
+    </element>
+</database>

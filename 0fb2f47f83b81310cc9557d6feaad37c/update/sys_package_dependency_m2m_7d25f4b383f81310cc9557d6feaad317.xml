@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_package_dependency_m2m">
+    <sys_package_dependency_m2m action="INSERT_OR_UPDATE">
+        <dependency display_value="Incident" source="com.snc.incident">58804c1b1964131045651682326bda68</dependency>
+        <min_version>1.0.0</min_version>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 11:39:58</sys_created_on>
+        <sys_id>7d25f4b383f81310cc9557d6feaad317</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_package display_value="AI-Powered Intelligent Incident Investigation and Resolution Assistant" source="x_2336286_ai_pow_0">0fb2f47f83b81310cc9557d6feaad37c</sys_package>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 11:39:58</sys_updated_on>
+    </sys_package_dependency_m2m>
+</record_update>

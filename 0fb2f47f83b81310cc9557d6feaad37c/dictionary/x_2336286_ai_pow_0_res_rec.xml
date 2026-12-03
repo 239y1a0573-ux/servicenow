@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" audit="true" db_object_id="41d2b80414f44e63af08bd96a4a8e8b2" label="Resolver Recommendation" name="x_2336286_ai_pow_0_res_rec" type="collection">
+        <element choice="1" label="Selection Status" max_length="40" name="selection_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Rejected" sequence="3" value="rejected"/>
+                <element inactive_on_update="false" label="Selected" sequence="2" value="selected"/>
+                <element inactive_on_update="false" label="Recommended" sequence="1" value="recommended"/>
+            </choice>
+        </element>
+        <element label="Recommendation Reason" name="recommendation_reason" type="html"/>
+        <element label="Recommended User" name="recommended_user" reference="sys_user" reference_cascade_rule="none" type="reference"/>
+        <element label="Rank" name="rank" type="integer"/>
+        <element label="Investigation Session" name="session" reference="x_2336286_ai_pow_0_inv_session" reference_cascade_rule="delete" type="reference"/>
+        <element attributes="scale=2" hint="Suitability of the recommended resolver, 0.00 - 100.00." label="Suitability Score" max_length="15" name="suitability_score" type="decimal"/>
+        <element choice="1" label="Recommendation Type" max_length="40" name="recommendation_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Individual" sequence="2" value="individual"/>
+                <element inactive_on_update="false" label="Group" sequence="1" value="group"/>
+            </choice>
+        </element>
+        <element label="Recommended Group" name="recommended_group" reference="sys_user_group" reference_cascade_rule="none" type="reference"/>
+        <element label="Incident" name="incident" reference="incident" reference_cascade_rule="none" type="reference"/>
+        <element label="Selected At" name="selected_at" type="glide_date_time"/>
+        <element label="Selected By" name="selected_by" reference="sys_user" reference_cascade_rule="none" type="reference"/>
+        <index name="index">
+            <element name="incident"/>
+        </index>
+        <index name="index2">
+            <element name="recommended_group"/>
+        </index>
+        <index name="index3">
+            <element name="recommended_user"/>
+        </index>
+        <index name="index4">
+            <element name="selected_by"/>
+        </index>
+        <index name="index5">
+            <element name="session"/>
+            <element name="rank"/>
+        </index>
+    </element>
+</database>

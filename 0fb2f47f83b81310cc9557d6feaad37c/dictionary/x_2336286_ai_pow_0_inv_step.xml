@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" audit="true" db_object_id="2e41dc1ce435419b96947b443cd554c8" label="Investigation Step" name="x_2336286_ai_pow_0_inv_step" type="collection">
+        <element label="Executed By" name="executed_by" reference="sys_user" reference_cascade_rule="none" type="reference"/>
+        <element choice="1" label="Step Type" max_length="40" name="step_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Check" sequence="1" value="check"/>
+                <element inactive_on_update="false" label="Action" sequence="2" value="action"/>
+                <element inactive_on_update="false" label="Decision" sequence="3" value="decision"/>
+                <element inactive_on_update="false" label="Verification" sequence="4" value="verification"/>
+            </choice>
+        </element>
+        <element label="Instruction" name="instruction" type="html"/>
+        <element hint="Resolver's own observation. Never overwrite with AI-generated interpretation." label="Actual Result" name="actual_result" type="html"/>
+        <element display="true" label="Title" max_length="255" name="title" type="string"/>
+        <element label="Completed At" name="completed_at" type="glide_date_time"/>
+        <element hint="Structured JSON describing conditions and target steps. Data only — never executed as script." label="Branch Rules" max_length="4000" name="branch_rules" type="string"/>
+        <element label="Expected Result" max_length="2000" name="expected_result" type="string"/>
+        <element label="Next Step" name="next_step" reference="x_2336286_ai_pow_0_inv_step" reference_cascade_rule="clear" type="reference"/>
+        <element label="Decision Reason" name="decision_reason" type="html"/>
+        <element choice="1" label="Result Status" max_length="40" name="result_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Unknown" sequence="3" value="unknown"/>
+                <element inactive_on_update="false" label="Success" sequence="1" value="success"/>
+                <element inactive_on_update="false" label="Not Applicable" sequence="4" value="not_applicable"/>
+                <element inactive_on_update="false" label="Failure" sequence="2" value="failure"/>
+            </choice>
+        </element>
+        <element label="Investigation Session" name="session" reference="x_2336286_ai_pow_0_inv_session" reference_cascade_rule="delete" type="reference"/>
+        <element choice="1" label="Execution Status" max_length="40" name="execution_status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Completed" sequence="3" value="completed"/>
+                <element inactive_on_update="false" label="In Progress" sequence="2" value="in_progress"/>
+                <element inactive_on_update="false" label="Pending" sequence="1" value="pending"/>
+                <element inactive_on_update="false" label="Skipped" sequence="4" value="skipped"/>
+            </choice>
+        </element>
+        <element label="Step Number" name="step_number" type="integer"/>
+        <index name="index">
+            <element name="executed_by"/>
+        </index>
+        <index name="index2">
+            <element name="next_step"/>
+        </index>
+        <index name="index3">
+            <element name="session"/>
+            <element name="step_number"/>
+        </index>
+    </element>
+</database>

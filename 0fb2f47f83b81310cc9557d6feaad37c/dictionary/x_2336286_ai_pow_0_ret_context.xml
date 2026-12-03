@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" audit="true" db_object_id="84140e962e7c433e81460a22c8f51a38" label="Retrieved Context" name="x_2336286_ai_pow_0_ret_context" type="collection">
+        <element hint="Snapshot of the relevant source information at retrieval time." label="Retrieved Content" name="retrieved_content" type="html"/>
+        <element label="Retrieval Reason" max_length="1000" name="retrieval_reason" type="string"/>
+        <element label="Retrieved At" name="retrieved_at" type="glide_date_time"/>
+        <element label="Source Session" name="source_session" reference="x_2336286_ai_pow_0_inv_session" reference_cascade_rule="none" type="reference"/>
+        <element label="Source Incident" name="source_incident" reference="incident" reference_cascade_rule="none" type="reference"/>
+        <element label="Investigation Session" name="session" reference="x_2336286_ai_pow_0_inv_session" reference_cascade_rule="delete" type="reference"/>
+        <element choice="1" label="Source Type" max_length="40" name="source_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Knowledge" sequence="2" value="knowledge"/>
+                <element inactive_on_update="false" label="Incident" sequence="1" value="incident"/>
+                <element inactive_on_update="false" label="Previous Investigation" sequence="3" value="previous_investigation"/>
+            </choice>
+        </element>
+        <element attributes="scale=2" hint="Relevance of the retrieved source, 0.00 - 100.00." label="Relevance Score" max_length="15" name="relevance_score" type="decimal"/>
+        <element label="Source Knowledge" name="source_knowledge" reference="x_2336286_ai_pow_0_knowledge" reference_cascade_rule="none" type="reference"/>
+        <element label="Rank" name="rank" type="integer"/>
+        <index name="index">
+            <element name="session"/>
+            <element name="rank"/>
+        </index>
+        <index name="index2">
+            <element name="source_incident"/>
+        </index>
+        <index name="index3">
+            <element name="source_knowledge"/>
+        </index>
+        <index name="index4">
+            <element name="source_session"/>
+        </index>
+    </element>
+</database>

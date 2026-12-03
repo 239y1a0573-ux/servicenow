@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" audit="true" db_object_id="34fc8f8566204fea9c89cd5e69160042" label="Knowledge Procedure Step" name="x_2336286_ai_pow_0_proc_step" type="collection">
+        <element choice="1" label="Safety Level" max_length="40" name="safety_level" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Low" sequence="1" value="low"/>
+                <element inactive_on_update="false" label="Medium" sequence="2" value="medium"/>
+                <element inactive_on_update="false" label="High" sequence="3" value="high"/>
+            </choice>
+        </element>
+        <element label="Instruction" name="instruction" type="html"/>
+        <element hint="Structured JSON describing controlled conditions and target steps. Data only — never executed as script." label="Branch Rules" max_length="4000" name="branch_rules" type="string"/>
+        <element label="Knowledge" mandatory="true" name="knowledge" reference="x_2336286_ai_pow_0_knowledge" reference_cascade_rule="delete" type="reference"/>
+        <element label="Step Number" name="step_number" type="integer"/>
+        <element label="Expected Result" max_length="2000" name="expected_result" type="string"/>
+        <element choice="1" label="Step Type" max_length="40" name="step_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Verification" sequence="4" value="verification"/>
+                <element inactive_on_update="false" label="Decision" sequence="3" value="decision"/>
+                <element inactive_on_update="false" label="Action" sequence="2" value="action"/>
+                <element inactive_on_update="false" label="Check" sequence="1" value="check"/>
+            </choice>
+        </element>
+        <element label="Next Step" name="next_step" reference="x_2336286_ai_pow_0_proc_step" reference_cascade_rule="clear" type="reference"/>
+        <element display="true" label="Title" max_length="255" name="title" type="string"/>
+        <index name="index">
+            <element name="knowledge"/>
+            <element name="step_number"/>
+        </index>
+        <index name="index2">
+            <element name="next_step"/>
+        </index>
+    </element>
+</database>
